@@ -1,426 +1,188 @@
-<!DOCTYPE HTML>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shuxing Xuan 宣树星 | Multi-Agent Systems &amp; Control</title>
+<meta name="author" content="Shuxing Xuan">
+<meta name="description" content="Shuxing Xuan, Southwest Jiaotong University. Research on distributed control, safety constraints, prescribed-time formation control and reinforcement learning for multi-agent systems.">
+<link rel="icon" href="images/favicon/favicon.ico">
+<style>
+:root{--ink:#152f41;--accent:#00685f;--muted:#506374;--line:#d6e0e1}
+*{box-sizing:border-box}
+body{margin:0;color:#263c4b;background:#fff;font:16px/1.62 system-ui,sans-serif;border-top:4px solid var(--accent)}
+main,nav,footer{width:min(920px,90%);margin:auto}
+nav,.links,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px;font-size:.91rem}
+nav,footer{padding:17px 0;color:var(--muted)}
+nav a:first-child{margin-right:auto;font:bold 22px Georgia,serif;color:var(--ink)}
+a,summary{color:var(--accent);text-decoration:none;cursor:pointer}
+a:hover,summary:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #bb7128;outline-offset:4px}
+header{display:grid;grid-template-columns:1fr 190px;gap:38px;align-items:center;padding:36px 0 40px}
+h1,h2{color:var(--ink);font:normal 2rem/1.22 Georgia,serif;margin:0}
+h1{font-size:clamp(2.3rem,5vw,3.45rem);letter-spacing:-.035em}
+h1 span{display:inline-block;font:normal .52em serif;color:var(--muted);letter-spacing:.09em;margin-left:.3em}
+p{margin:12px 0}
+.position{color:var(--accent);font-weight:600;margin:8px 0 0}
+.links{font-weight:600;margin-top:18px}
+.photo{position:relative;display:grid;place-items:center;background:#ebf3f2;color:#17635c;aspect-ratio:4/5;overflow:hidden;border-radius:5px;font:42px Georgia,serif}
+.photo>*{grid-area:1/1}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 26%;min-height:0}
+section{border-top:1px solid var(--line);padding:28px 0;scroll-margin-top:12px}
+h2{font-size:1.85rem;margin-bottom:18px}
+h3{font-size:1.05rem;line-height:1.45;margin:0 0 5px;font-weight:600}
+h3 a{color:var(--ink)}
+h3 a:hover{color:var(--accent)}
+ul,ol{margin:0;padding:0;list-style:none}
+li{display:grid;grid-template-columns:94px 1fr;gap:10px;margin:10px 0}
+time{font-size:.87rem;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums;padding-top:2px}
+.papers li{font-size:.91rem;color:var(--muted);margin:0;padding:17px 0;border-bottom:1px solid #e6ecec}
+.papers li:first-child{padding-top:0}
+.papers li:last-child{border:0;padding-bottom:0}
+b{color:var(--ink);font-weight:600}
+summary{font-weight:500;margin-top:17px}
+details ul{font-size:.94rem}
+.service li{display:block;margin:5px 0}
+footer{border-top:1px solid var(--line);justify-content:space-between;font-size:.8rem;padding-bottom:32px}
+@media(max-width:680px){
+nav{gap:6px 13px;font-size:.82rem}nav a:first-child{display:none}
+header{grid-template-columns:minmax(0,1fr) 84px;gap:12px;padding:20px 0 28px}
+header>div{display:contents}h1{grid-column:1;grid-row:1;font-size:clamp(1.7rem,7vw,2.4rem)}
+h1 span{display:block;margin:5px 0 0;font-size:.6em}
+.photo{grid-column:2;grid-row:1}header p,.links{grid-column:1/-1;margin:0}
+li{grid-template-columns:55px 1fr;gap:6px}#news li,.papers li{display:block}
+.links{gap:8px 16px}time{display:block;margin-bottom:3px}
+h2{font-size:1.65rem}section{padding:22px 0}
+}
+@media print{nav,#map{display:none}li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><a href="#profile">SX</a><a href="#research">Research</a><a href="#papers">Papers</a><a href="#honors">Honors</a><a href="#service">Service</a></nav>
+<main>
+<header id="profile">
+<div>
+<h1>Shuxing Xuan <span lang="zh-Hans">宣树星</span></h1>
+<p class="position">Assistant Professor · Southwest Jiaotong University</p>
+<p>I study how robots coordinate their motion when each robot has limited control authority and can communicate with only a few neighbors.</p>
+<p>I am with the School of Information Science and Technology at Southwest Jiaotong University. I received my Ph.D. in Control Science and Engineering from the University of Electronic Science and Technology of China (UESTC) in 2026, advised by Prof. Hongjing Liang.</p>
+<div class="links">
+<a href="mailto:imshuxing@gmail.com">Email</a>
+<a href="data/SHUXING_CV.pdf">CV</a>
+<a href="data/Shuxing-bio.txt">Bio</a>
+<a href="https://dblp.org/pid/304/4852.html">DBLP</a>
+<!-- <a href="https://twitter.com/jon_barron">Twitter</a> &nbsp;/&nbsp; -->
+<a href="https://orcid.org/0000-0002-3949-3055">ORCID</a>
+<a href="https://scholar.google.com/scholar?q=%22Shuxing+Xuan%22+%22Hongjing+Liang%22">Scholar search</a>
+</div></div>
+<a class="photo" href="images/xs.jpg" aria-label="Portrait of Shuxing Xuan"><span aria-hidden="true">SX</span><img src="images/xs.jpg" alt="Shuxing Xuan" onerror="this.hidden=true;this.parentNode.removeAttribute('href')"></a>
+</header>
+<section id="research">
+<h2>Research</h2>
+<!-- I'm interested in computer vision, deep learning, generative AI, and image processing. Most of my research is about inferring the physical world (shape, motion, color, light, etc) from images, usually with radiance fields. Some papers are <span class="highlight">highlighted</span>. -->
+<p>Given a team’s initial positions and velocities, can the robots form a desired pattern by a specified deadline while avoiding collisions and maintaining communication links?</p>
+<p>I investigate how acceleration limits and safety distances affect the time needed to reach a given formation accuracy. I also study distributed control laws that let each robot adjust its motion using local information while keeping the team’s deadline achievable.</p>
+<p>My other research interests include reinforcement learning for optimal consensus, self-triggered control, and fault-tolerant control of robotic manipulators.</p>
+</section>
+<section id="news">
+<h2>News</h2>
+<ul>
+<!-- News item -->
+<li><time datetime="2026-06">Jun 2026</time><span>I completed my Ph.D. at UESTC. My dissertation on consensus in constrained nonlinear multi-agent systems received the university’s Outstanding Doctoral Dissertation Award.</span></li>
+<!-- News item -->
+<li><time datetime="2026-02">Feb 2026</time><span>Our paper on quantitative performance constraints was accepted for publication in <i>IEEE Systems Journal</i>.</span></li>
+<!-- News item -->
+<li><time datetime="2026-01">Jan 2026</time><span>Our paper on distributed fault-tolerant tracking was accepted for publication in <i>IEEE Transactions on Systems, Man, and Cybernetics: Systems</i>.</span></li>
+<!-- News item -->
+<li><time datetime="2025-07">Jul 2025</time><span>I was invited to present our work on multi-UAV formation planning and control at the American Control Conference in Denver, Colorado.</span></li>
+</ul>
+</section>
+<section id="papers">
+<h2>Selected Publications</h2>
+<ol class="papers">
+<li><time>2026</time><div>
+<h3><a href="https://dblp.org/rec/journals/tsmc/XuanLSL26">Fully Distributed Adaptive Fault-Tolerant Tracking Control for Nonlinear MASs: A Multihop Neighborhood Partition Approach</a></h3>
+<b>Shuxing Xuan</b>, Hongjing Liang, Jiayue Sun, and Tieshan Li<br>
+<i>IEEE Transactions on Systems, Man, and Cybernetics: Systems</i>, 56(6), 3675–3687.</div></li>
+<li><time>2026</time><div>
+<h3><a href="https://doi.org/10.1109/JSYST.2026.3665383">Global Consensus Tracking Control of Nonlinear Multiagent Systems Under Quantitative Performance Constraints: A Low-Complexity Approach</a></h3>
+<b>Shuxing Xuan</b>, Hongjing Liang, and Choon Ki Ahn<br>
+<i>IEEE Systems Journal</i>, 20(1), 181–192.</div></li>
+<li><time>2025</time><div>
+<h3><a href="https://doi.org/10.1109/TASE.2025.3579029">Practical Prescribed-Time Bipartite Time-Varying Formation Control for Multiagent Systems With Adaptive Self-Triggered</a></h3>
+<b>Shuxing Xuan</b>, Hongjing Liang, Tieshan Li, and Chenguang Yang<br>
+<i>IEEE Transactions on Automation Science and Engineering</i>, 22, 16838–16850.</div></li>
+<li><time>2025</time><div>
+<h3><a href="https://doi.org/10.1109/TCYB.2025.3562390">Distributed Optimal Consensus Problem of Input Constrained Nonlinear Discrete-Time MASs: A Mode-Free Reinforcement Learning Approach</a></h3>
+<b>Shuxing Xuan</b>, Hongjing Liang, Shihao Huang, Tieshan Li, and Jiayue Sun<br>
+<i>IEEE Transactions on Cybernetics</i>, 55(6), 2910–2923.</div></li>
+<li><time>2025</time><div>
+<h3><a href="https://doi.org/10.1016/j.ins.2025.122578">Adaptive Prescribed-Time Fuzzy Fault-Tolerant Control of Robotic Manipulators With Bounded Gain: Theory and Implementation</a></h3>
+<b>Shuxing Xuan</b>, Xing Ren, Hongjing Liang, Qing Guo, and Tieshan Li<br>
+<i>Information Sciences</i>, 721, 122578.</div></li>
+<li><time>2025</time><div>
+<h3><a href="https://doi.org/10.1002/rnc.8070">Adaptive Connectivity-Preserving Consensus Tracking of Nonlinear Strict-Feedback Multiagent Systems With Input Hysteresis and Communication Range Constraints</a></h3>
+<b>Shuxing Xuan</b>, Hongjing Liang, Lei Chen, and Md Altab Hossin<br>
+<i>International Journal of Robust and Nonlinear Control</i>, 35(16), 6906–6919.</div></li>
 
-    <title>Shuxing Xuan</title>
-
-    <meta name="author" content="Shuxing Xuan">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="shortcut icon" href="images/favicon/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" type="text/css" href="stylesheet.css">
-    
-  </head>
-
-  <body>
-    <table style="width:100%;max-width:800px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-      <tr style="padding:0px">
-        <td style="padding:0px">
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr style="padding:0px">
-              <td style="padding:2.5%;width:63%;vertical-align:middle">
-                <p class="name" style="text-align: center;">
-                  Shuxing Xuan
-                </p>
-                <p>
-		<!-- I'm a principal research scientist at <a href="https://deepmind.google/">Google DeepMind</a> in San Francisco, where I lead a small team that mostly works on <a href="https://www.matthewtancik.com/nerf">NeRF</a>.
-		At Google I've worked on <a href="https://www.google.com/glass/start/">Glass</a>,  <a href="https://ai.googleblog.com/2014/04/lens-blur-in-new-google-camera-app.html">Lens Blur</a>, <a href="https://ai.googleblog.com/2014/10/hdr-low-light-and-high-dynamic-range.html">HDR+</a>, <a href="https://blog.google/products/google-ar-vr/introducing-next-generation-jump/">VR</a>, <a href="https://ai.googleblog.com/2017/10/portrait-mode-on-pixel-2-and-pixel-2-xl.html">Portrait Mode</a>, <a href="https://ai.googleblog.com/2020/12/portrait-light-enhancing-portrait.html">Portrait Light</a>, <a href="https://blog.google/products/maps/three-maps-updates-io-2022/">Maps</a>, and <a href="https://research.google/blog/bringing-3d-shoppable-products-online-with-generative-ai/">Shopping</a>.
-		I did my PhD at <a href="http://www.eecs.berkeley.edu/">UC Berkeley</a>, where I was advised by <a href="http://www.cs.berkeley.edu/~malik/">Jitendra Malik</a>.
-		I've received the <a href="https://www.thecvf.com/?page_id=413#YRA">PAMI Young Researcher Award</a>. -->
-    <s>I am currently a fourth-year PhD candidate at the School of Automation, University of Electronic Science and Technology of China, and am preparing to commence my postdoctoral research.</s> I am now an Assistant Professor at the School of Information Science and Technology, Southwest Jiaotong University. I received the Ph.D. degree in Control Science and Engineering from the University of Electronic Science and Technology of China in 2026.  During my academic training, I received multiple awards in mathematical modeling competitions and was honored with the National Scholarship for Doctoral Students. My future research will further focus on the modeling, learning, and control of swarm intelligence systems and their applications in complex engineering systems.
-                </p>
-                <p style="text-align:center">
-                  <a href="mailto:imshuxing@gmail.com">Email</a> &nbsp;/&nbsp;
-                  <a href="data/SHUXING_CV.pdf">CV</a> &nbsp;/&nbsp;
-                  <a href="data/Shuxing-bio.txt">Bio</a> &nbsp;/&nbsp;
-                  <a href="https://scholar.google.com/">Scholar</a> &nbsp;/&nbsp;
-                  <!-- <a href="https://twitter.com/jon_barron">Twitter</a> &nbsp;/&nbsp; -->
-                  <a href="https://github.com/">Github</a>
-                </p>
-              </td>
-              <td style="padding:2.5%;width:37%;max-width:37%">
-                <a href="images/xs.jpg"><img style="width:100%;max-width:100%;object-fit: cover; border-radius: 0;" alt="profile photo" src="images/xs.jpg" class="hoverZoomLink"></a>
-              </td>
-            </tr>
-          </tbody></table>
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-              <tr>
-              <td style="padding:16px;width:100%;vertical-align:middle">
-                <h2>Research</h2>
-                <p>
-                  <!-- I'm interested in computer vision, deep learning, generative AI, and image processing. Most of my research is about inferring the physical world (shape, motion, color, light, etc) from images, usually with radiance fields. Some papers are <span class="highlight">highlighted</span>. -->
-                  My early research interests focused on deep learning and image processing, while my current research is centered on cooperative control of multi-agent systems and the extension of reinforcement learning methodologies, with particular emphasis on distributed control, optimal decision-making, safety-constrained control, and the theoretical analysis and engineering applications of swarm intelligence systems.
-                </p>
-              </td>
-            </tr>
-          <!-- </tbody></table>
-          <table style="width:100%;border:0px;border-spacing:0px 10px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-
-<tr onmouseout="radmesh_stop()" onmouseover="radmesh_start()" bgcolor="#ffffd0">
-  <td style="padding:16px;width:20%;vertical-align:middle">
-    <div class="one">
-      <div class="two" id='radmesh_image'>
-        <img src='images/radmesh_after.jpg' width=100%>
-      </div>
-      <img src='images/radmesh_before.jpg' width=100%>
-    </div>
-    <script type="text/javascript">
-      function radmesh_start() {
-        document.getElementById('radmesh_image').style.opacity = "1";
-      }
-
-      function radmesh_stop() {
-        document.getElementById('radmesh_image').style.opacity = "0";
-      }
-      radmesh_stop()
-    </script>
-  </td>
-  <td style="padding:8px;width:80%;vertical-align:middle">
-    <a href="https://half-potato.gitlab.io/rm/">
-      <span class="papertitle">Radiance Meshes for Volumetric Reconstruction</span>
-    </a>
-    <br>
-    <a href="https://half-potato.gitlab.io/">Alexander Mai</a>,
-    <a href="https://github.com/Shmaug">Trevor Hedstrom</a>,
-    <a href="https://grgkopanas.github.io/">George Kopanas</a>, <br>
-	<a href="https://mediatech.aalto.fi/~janne/index.php">Janne Kontkanen</a>, 
-    <a href="https://jacobsschool.ucsd.edu/faculty/profile?id=253">Falko Kuester</a>,
-    <strong>Jonathan T. Barron</strong>
-    <br>
-    <em>arXiv</em>, 2025
-    <br>
-    <a href="https://half-potato.gitlab.io/rm/">project page</a>
-    /
-    <a href="https://arxiv.org/abs/2512.04076">arXiv</a>
-    <p></p>
-    <p>
-	Parameterizing a scene with a Delaunay tetrahedralization and a neural field yields a scene representation that is accurate, fast to render, easy to edit, and backwards-compatible.
-    </p>
-  </td>
-</tr>
-
-<tr onmouseout="nexf_stop()" onmouseover="nexf_start()">
-      <td style="padding:16px;width:20%;vertical-align:middle">
-        <div class="one">
-          <div class="two" id='nexf_image'>
-					  <img src='images/nexf_after.jpg' width=100%>
-					</div>
-          <img src='images/nexf_before.jpg' width=100%>
-        </div>
-        <script type="text/javascript">
-          function nexf_start() {
-            document.getElementById('nexf_image').style.opacity = "1";
-          }
-
-          function nexf_stop() {
-            document.getElementById('nexf_image').style.opacity = "0";
-          }
-          nexf_stop()
-        </script>
-      </td>
-      <td style="padding:8px;width:80%;vertical-align:middle">
-        <a href="https://m-niemeyer.github.io/nexf/">
-          <span class="papertitle">NExF: Learning Neural Exposure Fields for View Synthesis</span>
-        </a>
-        <br>
-        <a href="https://m-niemeyer.github.io/">Michael Niemeyer</a>,
-        <a href="https://campar.in.tum.de/Main/FabianManhardt">Fabian Manhardt</a>,
-        <a href="http://www.lix.polytechnique.fr/Labo/Marie-Julie.RAKOTOSAONA/">Marie-Julie Rakotosaona</a>,
-        <a href="https://moechsle.github.io">Michael Oechsle</a>,
-        <a href="https://ait.ethz.ch/people/ctsalico">Christina Tsalicoglou</a>,
-        <a href="https://scholar.google.com/citations?user=ml3laqEAAAAJ&hl=ja">Keisuke Tateno</a>,
-        <strong>Jonathan T. Barron</strong>,
-        <a href="https://federicotombari.github.io/">Federico Tombari</a>
-        <br>
-        <em>NeurIPS</em>, 2025
-        <br>
-        <a href="https://m-niemeyer.github.io/nexf/">project page</a>
-        /
-        <a href="https://arxiv.org/abs/2510.08279">arXiv</a>
-        <p></p>
-        <p>
-		Learning a neural field that optimizes exposure for each 3D point enables high-quality 3D-consistent view synthesis despite extreme exposure variation during capture.
-        </p>
-      </td>
-    </tr>
-	
-  </tbody></table> -->
-
-  <!-- <table width="100%" align="center" border="0" cellspacing="0" cellpadding="5"><tbody>
-    <tr style="padding:0px">
-      <td>
-        <heading>News</heading>
-      </td>
-  </tbody></table>
-  <table width="100%" align="center" border="0" cellpadding="5">
-      <td style="padding:0px 20px;width:100%;vertical-align:middle;line-height:20px;">
-        <li><strong>xxxxxxx</strong>,&nbsp; 2022 </li> 
-        <li>xxxxx <strong>(Top 0.1%)</strong>,&nbsp; 2023 </li> 
-        <li>xxxxx <strong>(Top 0.1%)</strong>,&nbsp; 2023 </li> 
-        <li>xxx. <strong>(Top 0.1%)</strong>,&nbsp; 2023 </li> 
-        <li>xxxx,&nbsp; 2022 </li> 
-        <li>xxxx,&nbsp; 2021 </li>
-        <li>xxxx,&nbsp; 2024 </li>
-    </td> -->
-      
- 
-          <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20"><tbody>
-              <tr style="padding:0px">
-                <td>
-                  <heading>News</heading>
-                </td>
-            </tbody></table>
-            <table width="100%" align="center" border="0" cellpadding="0"><tbody style="border-collapse:collapse;">
-
-               <!-- News item -->
-               <tr >
-                <td style="width:90px; vertical-align:top; padding:2px 0 2px 20px;">
-                  <strong>Feb 2026</strong>
-                </td>
-                <td style="padding-left:10px; line-height:16px;padding:2px 0;">
-                  One paper accepted by 
-                  <strong>IEEE Systems Journal (SYSJ)</strong>.
-                </td>
-        </tr>
-
-
-
-
-
-                 <!-- News item -->
-              <tr >
-                <td style="width:90px; vertical-align:top; padding:2px 0 2px 20px;">
-                  <strong>Jan 2026</strong>
-                </td>
-                <td style="padding-left:10px; line-height:16px;padding:2px 0;">
-                  One paper accepted by 
-                  <strong>IEEE Transactions on Systems, Man, and Cybernetics: Systems (TSMC)</strong>.
-                </td>
-        </tr>
-
-
-    <!-- News item -->
-    <tr>
-      <td style="width:90px; vertical-align:top; padding:2px 0 2px 20px;">
-        <strong>Oct 2025</strong>
-      </td>
-      <td style="padding-left:10px; line-height:16px;padding:2px 0;">
-        Awarded the <strong>National PhD Scholarship</strong>.
-      </td>
-    </tr>
-
-    <!-- News item -->
-    <tr>
-      <td style="width:90px; vertical-align:top; padding:2px 0 2px 20px;">
-        <strong>Jul 2025</strong>
-      </td>
-      <td style="padding-left:10px; line-height:16px;padding:2px 0;">
-        Invited to give an oral presentation at the <strong>American Control Conference (ACC)</strong>, Denver, USA.
-      </td>
-    </tr>
-
-
-
-
-
-
-
-
-
-
-
-
-      </tbody>
-    </table>
-    
-
-
-
-  <br>  <br>
-  <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20"><tbody>
-    <tr  style="padding:0px">
-      <td>
-        <heading>Academic Services</heading>
-      </td>
-  </tbody></table>
-  <table width="100%" align="center" border="0" cellpadding="20"><tbody 
-    <tr >
-      <td style="padding:0px 20px;width:100%;vertical-align:middle;line-height:18px;">
-        <!-- <strong>Conference Reviewer</strong>  -->
-        <strong>Journal Reviewer</strong> 
-        <li > <a href="https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=6221036">IEEE Transactions on Cybernetics (TCYB) </a> </li> 
-        <li > <a href="https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=6221021">IEEE Transactions on Systems, Man, and Cybernetics: Systems(TSMC) </a> </li> 
-        <li > <a href="https://www.sciencedirect.com/journal/journal-of-the-franklin-institute">Journal of the Franklin Institute</a> </li>
-        <li > <a href="https://ieeeaccess.ieee.org/">IEEE Access</a> </li>
-        <li > <a href="https://link.springer.com/journal/40815">International Journal of Fuzzy Systems</a> </li>
-    </td>
-      
-  </tbody></table>
-  <br>
-  <br>
-  <!-- <br> -->
-
-  <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20"><tbody>
-    <tr style="padding:0px">
-      <td>
-        <heading>Honors</heading>
-      </td>
-  </tbody></table>
-  <table width="100%" align="center" border="0" cellpadding="20"><tbody style="padding:20px">
-    <tr >
-      <td style="padding:0px 20px;width:100%;vertical-align:middle;line-height:20px;">
-        <li>Awarded National Scholarship for Doctoral Students, UESTC, Oct. 2025</li> 
-        <li>Awarded First-Class Academic Scholarship, UESTC, Oct. 2025</li> 
-        <li>Awarded Second-Class Academic Scholarship, LUT, Oct. 2021</li> 
-        <li>Awarded Gold Award, "Internet+" Competition, LUT, Jul. 2021</li> 
-        <li>Recognized with Second Prize, "Zhaoyi Innovation Cup" 16th Chinese Graduate Electronic Design Competition, LUT Sept. 2021</li> 
-        <li>Awarded Silver Award, 7th China International "Internet+" University Student Innovation and Entrepreneurship Competition, Gansu Province Division, Sept. 2021 </li>
-        <li>Awarded First-Class Academic Scholarship, LUT, Oct. 2020 </li> 
-        <li>Recognized with Second Prize, "Huawei Cup" 17th National Graduate Mathematical Modeling Competition (1/3), Sept. 2020 </li> 
-        <li>Recognized with Third Prize, "Huawei Cup" 16th National Graduate Mathematical Modeling Competition (2/3), Sept. 2019 </li> 
-        <li> Awarded First Prize, Mathematical Modeling Competition, LUT, Oct. 2019 </li>  
-        <li> Recognized for Outstanding Undergraduate Thesis, LUT, Jun. 2019 </li>      
-        <br>
-    </td>
-    
-    
-  </tbody></table>
-
-  <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20"><tbody>
-    <tr style="padding:0px">
-      <td>
-        <heading>Misc</heading>
-      </td>
-    </tr>
-  </tbody></table>
-  <table width="100%" align="center" border="0" cellpadding="20"><tbody style="padding:20px">
-    <tr >
-      <td style="padding:0px 20px;width:100%;vertical-align:middle;line-height:20px;">
-        🌿 Once, my interests were many — in motion, in melody, and in the joy of discovery.  
-        <br>  
-        ⏳ With time, they have gently narrowed.  
-        <br>
-        ⏳ Some moments can be revisited, but never relived.  
-        <br>
-        🍷 Even with the same wine and flowers, the journey is no longer that of youth.  
-      </td>
-      
-    </tr>
-    
-    
-
-
-     
-
-					<!-- <table style="width:100%; margin:0 auto; border:0; border-spacing:0; padding:16px;"><tbody>
-            <tr>
-              <td>
-                <h2>Miscellanea</h2>
-              </td>
-            </tr>
-          </tbody></table>
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            
-           
-            <tr>
-              <td align="center" style="padding:16px;width:20%;vertical-align:middle">
-						     <div class="colored-box" style="background-color: #fcb97d;">
-								 <h2>Micropapers</h2>
-								 </div>
-              </td>
-              <td style="padding:8px;width:80%;vertical-align:middle">
-                <a href="https://arxiv.org/abs/2112.11687">Squareplus: A Softplus-Like Algebraic Rectifier</a>
-                <br>
-                <a href="https://arxiv.org/abs/2010.09714">A Convenient Generalization of Schlick's Bias and Gain Functions</a>
-                <br>
-                <a href="https://arxiv.org/abs/1704.07483">Continuously Differentiable Exponential Linear Units</a>
-                <br>
-                <a href="https://jonbarron.info/data/cvpr2023_llm_workshop_annotated.pdf">Scholars & Big Models: How Can Academics Adapt?</a>
-              </td>
-            </tr>
-
-
-            <tr>
-              <td align="center" style="padding:16px;width:20%;vertical-align:middle">
-						     <div class="colored-box" style="background-color: #aaba9e;">
-								 <h2>Recorded Talks</h2>
-								 </div>
-              </td>
-              <td style="padding:8px;width:80%;vertical-align:center">
-                <a href="https://www.youtube.com/watch?v=hFlF33JZbA0">Radiance Fields and the Future of Generative Media, 2025</a><br>				  
-                <a href="https://www.youtube.com/watch?v=h9vq_65eDas">View Dependent Podcast, 2024</a><br>
-                <a href="https://www.youtube.com/watch?v=4tDhYsFuEqo">Bay Area Robotics Symposium, 2023
-</a><br>
-                <a href="https://youtu.be/TvWkwDYtBP4?t=7604">EGSR Keynote, 2021</a><br>
-				<a href="https://www.youtube.com/watch?v=nRyOzHpcr4Q">TUM AI Lecture Series, 2020</a><br>
-				<a href="https://www.youtube.com/watch?v=HfJpQCBTqZs">Vision & Graphics Seminar at MIT, 2020</a>
-              </td>
-            </tr>
-
-            <tr>
-              <td align="center" style="padding:16px;width:20%;vertical-align:middle">
-						     <div class="colored-box" style="background-color: #c6b89e;">
-								 <h2>Academic Service</h2>
-								 </div>
-              </td>
-              <td style="padding:8px;width:80%;vertical-align:center">
-                <a href="https://iccv.thecvf.com/">Lead Area Chair, ICCV 2025</a>
-                <br>
-                <a href="https://cvpr.thecvf.com/Conferences/2025/Organizers">Lead Area Chair, CVPR 2025</a>
-                <br>
-                <a href="https://cvpr.thecvf.com/Conferences/2024/Organizers">Area Chair, CVPR 2024</a>
-                <br>
-                <a href="https://cvpr2023.thecvf.com/Conferences/2023/Organizers">Demo Chair, CVPR 2023</a>
-                <br>
-                <a href="https://cvpr2022.thecvf.com/area-chairs">Area Chair, CVPR 2022</a>
-                <br>
-                <a href="http://cvpr2021.thecvf.com/area-chairs">Area Chair & Award Committee Member, CVPR 2021</a>
-                <br>
-                <a href="http://cvpr2019.thecvf.com/area_chairs">Area Chair, CVPR 2019</a>
-                <br>
-                <a href="http://cvpr2018.thecvf.com/organizers/area_chairs">Area Chair, CVPR 2018</a>
-              </td>
-            </tr>
-						 -->
-						
-           
-            <!-- <tr>
-              <td align="center" style="padding:16px;width:20%;vertical-align:middle">
-						     <div class="colored-box" style="background-color: #edd892;">
-								 <h2>Teaching</h2>
-								 </div>
-              </td>
-              <td style="padding:8px;width:80%;vertical-align:center">
-                <a href="http://inst.eecs.berkeley.edu/~cs188/sp11/announcements.html">Graduate Student Instructor, CS188 Spring 2011</a>
-                <br>
-                <a href="http://inst.eecs.berkeley.edu/~cs188/fa10/announcements.html">Graduate Student Instructor, CS188 Fall 2010</a>
-                <br>
-                <a href="http://aima.cs.berkeley.edu/">Figures, "Artificial Intelligence: A Modern Approach", 3rd Edition</a>
-              </td>
-            </tr> -->
-            
-          </tbody></table>
-        
-          <table width="30%" align="right" border="0"  cellspacing="0" cellpadding="0"><tbody style="padding:0px;text-align:right"><tbody>
-            <tr >
-              <td style="padding:40px 0px 0px;width:100%;vertical-align:middle;line-height:0px;">
-            <script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=080808&w=300&t=tt&d=WXVqg2kYGsIY5G4MjqSGNYKVJI2nQs-7CMQylmE1UG8&co=ffffff&ct=808080&cmo=3acc3a&cmn=ff5353'></script> 
-            <!-- <a href='https://clustrmaps.com/site/1bzfd'  title='Visit tracker'><img src='http//clustrmaps.com/map_v2.png?cl=ffffff&w=a&t=n&d=WXVqg2kYGsIY5G4MjqSGNYKVJI2nQs-7CMQylmE1UG8'/></a> -->
-              </td>
-            </tbody></table>
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-              <td style="padding:0px">
-                <!-- <br> -->
-                <p style="text-align:right;font-size:small;">
-                  Last update: 02/01/2026. The website template was borrowed from the <a href="https://github.com/jonbarron/website">source code</a> and <a href="https://jonbarron.info/"> this page</a>.
-                </p>
-              </td>
-            </tr>
-          </tbody></table>
-        </td>
-      </tr>
-    </table>
-  </body>
-  
-  </html>
+</ol>
+</section>
+<section id="service">
+<h2>Academic Service</h2>
+<!-- <strong>Conference Reviewer</strong>  -->
+<p>I have reviewed manuscripts for the following journals.</p>
+<ul class="service">
+<li><a href="https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=6221036">IEEE Transactions on Cybernetics</a></li>
+<li><a href="https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=6221021">IEEE Transactions on Systems, Man, and Cybernetics: Systems</a></li>
+<li><a href="https://www.sciencedirect.com/journal/journal-of-the-franklin-institute">Journal of the Franklin Institute</a></li>
+<li><a href="https://ieeeaccess.ieee.org/">IEEE Access</a></li>
+<li><a href="https://link.springer.com/journal/40815">International Journal of Fuzzy Systems</a></li>
+</ul>
+</section>
+<!-- <br> -->
+<section id="honors">
+<h2>Honors &amp; Awards</h2>
+<ul>
+<li><time>2026</time><span><b>Outstanding Doctoral Dissertation Award</b>, UESTC</span></li>
+<li><time>2026</time><span>Outstanding Graduate, UESTC</span></li>
+<li><time>2025</time><span><b>National Scholarship for Doctoral Students</b>, China</span></li>
+<li><time>2025</time><span>First-Class Academic Scholarship, UESTC</span></li>
+<li><time>2020</time><span>Second Prize, 17th “Huawei Cup” China Graduate Mathematical Contest in Modeling</span></li>
+<li><time>2019</time><span>Third Prize, 16th “Huawei Cup” China Graduate Mathematical Contest in Modeling</span></li>
+</ul>
+<details><summary>Additional scholarships and competition awards</summary>
+<ul>
+<li><time>2021</time><span>Silver Award (Gansu Province) and Gold Award (Lanzhou University of Technology), China International “Internet+” College Students’ Innovation and Entrepreneurship Competition</span></li>
+<li><time>2021</time><span>Second Prize, 16th China Graduate Electronics Design Contest</span></li>
+<li><time>2021</time><span>Second-Class Academic Scholarship, Lanzhou University of Technology</span></li>
+<li><time>2020</time><span>First-Class Academic Scholarship, Lanzhou University of Technology</span></li>
+<li><time>2019</time><span>First Prize, Mathematical Modeling Competition, Lanzhou University of Technology</span></li>
+<li><time>2019</time><span>Outstanding Undergraduate Thesis, Lanzhou University of Technology</span></li>
+</ul></details>
+</section>
+<section id="education">
+<h2>Education</h2>
+<ul>
+<li><time>2026</time><span>Ph.D. in Control Science and Engineering, UESTC</span></li>
+<li><time>2022</time><span>M.Eng. in Control Theory and Control Engineering, Lanzhou University of Technology</span></li>
+<li><time>2019</time><span>B.Eng. in Automation, Lanzhou University of Technology</span></li>
+</ul>
+</section>
+<details id="map"><summary>Visitor map · Load ClustrMaps</summary>
+<div id="visitors"></div>
+<script>
+document.getElementById('map').addEventListener('toggle',function(){
+ if(!this.open || document.getElementById('clustrmaps')) return;
+ const widget=document.createElement('script');
+ widget.id='clustrmaps';
+ widget.src='https://cdn.clustrmaps.com/map_v2.js?cl=080808&w=260&t=tt&d=WXVqg2kYGsIY5G4MjqSGNYKVJI2nQs-7CMQylmE1UG8&co=ffffff&ct=808080&cmo=3acc3a&cmn=ff5353';
+ document.getElementById('visitors').append(widget);
+});
+</script>
+<!-- <a href='https://clustrmaps.com/site/1bzfd'  title='Visit tracker'><img src='http//clustrmaps.com/map_v2.png?cl=ffffff&w=a&t=n&d=WXVqg2kYGsIY5G4MjqSGNYKVJI2nQs-7CMQylmE1UG8'/></a> -->
+</details>
+</main>
+<!-- <br> -->
+<footer><span>Updated December 2026</span><span>Adapted from <a href="https://jonbarron.info/">Jon Barron’s</a> <a href="https://github.com/jonbarron/website">website template</a>.</span></footer>
+</body>
+</html>
