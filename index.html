@@ -65,7 +65,7 @@ h2{font-size:1.65rem}section{padding:22px 0}
 <h1>Shuxing Xuan <span lang="zh-Hans">宣树星</span></h1>
 <p class="position">Assistant Professor · Southwest Jiaotong University</p>
 <p>I study how robots coordinate their motion when each robot has limited control authority and can communicate with only a few neighbors.</p>
-<p>I am with the School of Information Science and Technology at Southwest Jiaotong University. I received my Ph.D. in Control Science and Engineering from the University of Electronic Science and Technology of China (UESTC) in 2026, advised by Prof. Hongjing Liang.</p>
+<p>I am with the School of Information Science and Technology at Southwest Jiaotong University. I received my Ph.D. in Control Science and Engineering from the University of Electronic Science and Technology of China (UESTC) in 2026, advised by <a href="https://www.auto.uestc.edu.cn/info/1096/4278.htm" target="_blank" rel="noopener noreferrer">Prof. Hongjing Liang</a>.</p>
 <div class="links">
 <a href="mailto:imshuxing@gmail.com">Email</a>
 <a href="data/SHUXING_CV.pdf">CV</a>
@@ -134,6 +134,7 @@ h2{font-size:1.65rem}section{padding:22px 0}
 <ul class="service">
 <li><a href="https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=6221036">IEEE Transactions on Cybernetics</a></li>
 <li><a href="https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=6221021">IEEE Transactions on Systems, Man, and Cybernetics: Systems</a></li>
+<li><a href="https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=6221021">IEEE Transactions on Automation Science and Engineering</a></li>
 <li><a href="https://www.sciencedirect.com/journal/journal-of-the-franklin-institute">Journal of the Franklin Institute</a></li>
 <li><a href="https://ieeeaccess.ieee.org/">IEEE Access</a></li>
 <li><a href="https://link.springer.com/journal/40815">International Journal of Fuzzy Systems</a></li>
@@ -168,19 +169,31 @@ h2{font-size:1.65rem}section{padding:22px 0}
 <li><time>2019</time><span>B.Eng. in Automation, Lanzhou University of Technology</span></li>
 </ul>
 </section>
-<details id="map"><summary>Visitor map · Load ClustrMaps</summary>
-<div id="visitors"></div>
+<section id="map" aria-labelledby="map-title">
+<h2 id="map-title">Visitor Map</h2>
+<div id="visitors" style="text-align:center">
+<p id="map-status" role="status">Loading visitor map…</p>
 <script>
-document.getElementById('map').addEventListener('toggle',function(){
- if(!this.open || document.getElementById('clustrmaps')) return;
- const widget=document.createElement('script');
- widget.id='clustrmaps';
- widget.src='https://cdn.clustrmaps.com/map_v2.js?cl=080808&w=260&t=tt&d=WXVqg2kYGsIY5G4MjqSGNYKVJI2nQs-7CMQylmE1UG8&co=ffffff&ct=808080&cmo=3acc3a&cmn=ff5353';
- document.getElementById('visitors').append(widget);
-});
+(function(){
+ const status=document.getElementById('map-status');
+ const panel=document.getElementById('visitors');
+ function checkMap(){
+   const map=panel.querySelector('img,iframe,canvas,svg');
+   if(map && map.getBoundingClientRect().height>5) status.hidden=true;
+ }
+ new MutationObserver(checkMap).observe(panel,{childList:true,subtree:true});
+ panel.addEventListener('load',checkMap,true);
+ setTimeout(function(){
+   checkMap();
+   if(!status.hidden) status.textContent='The visitor map could not be displayed. Please check your connection or browser settings.';
+ },9000);
+})();
 </script>
+<script id="clustrmaps" src="https://cdn.clustrmaps.com/map_v2.js?cl=080808&amp;w=260&amp;t=tt&amp;d=WXVqg2kYGsIY5G4MjqSGNYKVJI2nQs-7CMQylmE1UG8&amp;co=ffffff&amp;ct=808080&amp;cmo=3acc3a&amp;cmn=ff5353" onerror="document.getElementById('map-status').textContent='ClustrMaps could not be loaded.'"></script>
+<noscript>Enable JavaScript to view the visitor map.</noscript>
+</div>
 <!-- <a href='https://clustrmaps.com/site/1bzfd'  title='Visit tracker'><img src='http//clustrmaps.com/map_v2.png?cl=ffffff&w=a&t=n&d=WXVqg2kYGsIY5G4MjqSGNYKVJI2nQs-7CMQylmE1UG8'/></a> -->
-</details>
+</section>
 </main>
 <!-- <br> -->
 <footer><span>Updated December 2026</span><span>Adapted from <a href="https://jonbarron.info/">Jon Barron’s</a> <a href="https://github.com/jonbarron/website">website template</a>.</span></footer>
