@@ -78,10 +78,23 @@ h2{font-size:1.65rem}section{padding:22px 0}
 </header>
 <section id="research">
 <h2>Research</h2>
-<!-- I'm interested in computer vision, deep learning, generative AI, and image processing. Most of my research is about inferring the physical world (shape, motion, color, light, etc) from images, usually with radiance fields. Some papers are <span class="highlight">highlighted</span>. -->
-<p>Given a team’s initial positions and velocities, can the robots form a desired pattern by a specified deadline while avoiding collisions and maintaining communication links?</p>
-<p>I investigate how acceleration limits and safety distances affect the time needed to reach a given formation accuracy. I also study distributed control laws that let each robot adjust its motion using local information while keeping the team’s deadline achievable.</p>
-<p>My other research interests include reinforcement learning for optimal consensus, self-triggered control, and fault-tolerant control of robotic manipulators.</p>
+<p>I’m exploring two questions about how robots use local observations to coordinate their motion and act safely in the physical world.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px 36px;margin:22px 0">
+<div>
+<h3 style="color:var(--accent)">Vision-guided multi-robot coordination</h3>
+<p style="margin:6px 0 0">Can you guide a team of robots simply by moving a laser spot across the floor? My idea is to let each robot detect the spot with its onboard camera and use its motion as a visual reference. No one needs to transmit a reference trajectory to the robots. An open question is how the team can maintain formation when only some robots can see the spot.</p>
+</div>
+<div>
+<h3 style="color:var(--accent)">Safe control for embodied intelligence</h3>
+<p style="margin:6px 0 0">Can a robot finish a task safely by a prescribed time, given its actuator limits? Building on my PhD work, I study how to check whether a deadline is feasible and keep it achievable as robots move. I plan to test these ideas on mobile robots that must avoid collisions and stay connected, and on robotic arms reaching for objects near obstacles.</p>
+</div>
+</div>
+<p>My other interests include reinforcement learning for optimal consensus, self-triggered control, and fault-tolerant control of robotic manipulators.</p>
+<div style="border-left:3px solid var(--accent);padding:14px 18px;background:#f2f8f7;margin:22px 0 4px">
+<h3>Work with us</h3>
+<p style="color:var(--accent);font-weight:600;margin:4px 0 6px">Ideas &gt; Initiative &gt; Follow-through &gt; Prior experience</p>
+<p style="margin:0">I welcome students and collaborators who want to build and test ideas on real robots. <a style="text-decoration:underline;text-underline-offset:3px" href="mailto:imshuxing@gmail.com?subject=Robotics%20research">Email me</a> a question you’d like to explore and the first experiment you’d try. A rough sketch is enough to start a conversation.</p>
+</div>
 </section>
 <section id="news">
 <h2>News</h2>
